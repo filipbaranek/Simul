@@ -1,10 +1,12 @@
 add_executable(simul-tests
     smoketest.cpp
     common/logging/logconfigtest.cpp
-    common/logging/logtest.cpp)
+    common/logging/logtest.cpp
+    protocol/identifiers/lobbycodetest.cpp
+    protocol/identifiers/typestest.cpp)
 
 # Linking the libraries proves that a test binary can use them.
-target_link_libraries(simul-tests PRIVATE Catch2::Catch2WithMain simul::common)
+target_link_libraries(simul-tests PRIVATE Catch2::Catch2WithMain simul::common simul::protocol)
 simul_set_warnings(simul-tests)
 
 # Registers every TEST_CASE as its own CTest test; PRE_TEST runs the discovery when ctest starts

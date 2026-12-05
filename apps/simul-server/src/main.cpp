@@ -20,9 +20,7 @@
 namespace
 {
 
-using simul::common::Module;
-
-constexpr asio::ip::port_type kPort{7777};
+constexpr asio::ip::port_type LISTEN_PORT{7777};
 
 asio::awaitable<void> acceptConnections(asio::ip::tcp::acceptor& acceptor)
 {
@@ -31,8 +29,7 @@ asio::awaitable<void> acceptConnections(asio::ip::tcp::acceptor& acceptor)
         std::error_code             error{};
         const auto                  peer{socket.remote_endpoint(error)};
         if (!error) {
-            SIMUL_LOG_DEBUG(Module::Server, "accepted connection from {}:{}",
-                            peer.address().to_string(), peer.port());
+            SIMUL_LOG_DEBUG << "accepted connection from " << peer;
         }
     }
 }
@@ -40,21 +37,20 @@ asio::awaitable<void> acceptConnections(asio::ip::tcp::acceptor& acceptor)
 void run()
 {
     asio::io_context        io{};
-    asio::ip::tcp::acceptor acceptor{io, {asio::ip::tcp::v4(), kPort}};
+    asio::ip::tcp::acceptor acceptor{io, {asio::ip::tcp::v4(), LISTEN_PORT}};
     asio::signal_set        signals{io, SIGINT, SIGTERM};
 
     signals.async_wait([&io](const std::error_code&, int signal) {
-        SIMUL_LOG_INFO(Module::Server, "received {}, stopping",
-                       signal == SIGTERM ? "SIGTERM" : "SIGINT");
+        SIMUL_LOG_INFO << "received " << (signal == SIGTERM ? "SIGTERM" : "SIGINT") << ", stopping";
         io.stop();
     });
 
     asio::co_spawn(io, acceptConnections(acceptor), asio::detached);
 
-    SIMUL_LOG_INFO(Module::Server, "simul-server {} ({}) listening on port {}", SIMUL_VERSION,
-                   SIMUL_BUILD_SHA, kPort);
+    SIMUL_LOG_INFO << "simul-server " << SIMUL_VERSION << " (" << SIMUL_BUILD_SHA
+                   << ") listening on port " << LISTEN_PORT;
     io.run();
-    SIMUL_LOG_INFO(Module::Server, "simul-server stopped");
+    SIMUL_LOG_INFO << "simul-server stopped";
 }
 
 } // namespace
@@ -83,7 +79,7 @@ int main(int argc, char* argv[])
     try {
         run();
     } catch (const std::exception& e) {
-        SIMUL_LOG_CRITICAL(Module::Server, "{}", e.what());
+        SIMUL_LOG_CRITICAL << e.what();
         exitCode = 1;
     }
 

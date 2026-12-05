@@ -20,19 +20,21 @@ enum class Level
     Count // keep last
 };
 
-/// @brief Area of the code with its own logger and level.
+/// @brief Area of the code with its own logger and level: one per library or app.
+/// @note The SIMUL_LOG_* macros pick it from the source path, see MODULE_PATHS in log.hpp.
 enum class Module
 {
+    Common,
+    Protocol,
     Net,
     Server,
-    Lobby,
-    Auth,
     Client,
+    Bot,
     Count // keep last
 };
 
-inline constexpr std::size_t kLevelCount{static_cast<std::size_t>(Level::Count)};
-inline constexpr std::size_t kModuleCount{static_cast<std::size_t>(Module::Count)};
+inline constexpr std::size_t LEVEL_COUNT{static_cast<std::size_t>(Level::Count)};
+inline constexpr std::size_t MODULE_COUNT{static_cast<std::size_t>(Module::Count)};
 
 /// @brief Lowercase name as used in SIMUL_LOG_LEVEL, e.g. "info".
 std::string_view toString(Level level);
@@ -78,10 +80,10 @@ public:
     void setAsync(bool enabled);
 
 private:
-    std::map<Module, Level> m_moduleLevels{};
-    Level                   m_defaultLevel{ Level::Info };
-    bool                    m_toStdout{ true };
-    bool                    m_async{ true };
+    std::map<Module, Level> _moduleLevels{};
+    Level                   _defaultLevel{ Level::Info };
+    bool                    _toStdout{ true };
+    bool                    _async{ true };
 };
 
 } // namespace simul::common

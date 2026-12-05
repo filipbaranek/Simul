@@ -1,5 +1,7 @@
 add_executable(simul-tests
-    smoke-test.cpp)
+    smoketest.cpp
+    common/logging/logconfigtest.cpp
+    common/logging/logtest.cpp)
 
 # Linking the libraries proves that a test binary can use them.
 target_link_libraries(simul-tests PRIVATE Catch2::Catch2WithMain simul::common)

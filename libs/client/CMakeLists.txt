@@ -2,7 +2,7 @@ add_library(simul-client STATIC
     src/placeholder.cpp)
 add_library(simul::client ALIAS simul-client)
 
-target_include_directories(simul-client PUBLIC include)
+simul_include_prefix(simul-client client)
 target_compile_features(simul-client PUBLIC cxx_std_20)
 # simul::net is PRIVATE: the public API uses pimpl, so the host application never sees Asio headers.
 target_link_libraries(simul-client

@@ -11,9 +11,10 @@
 
 // Placeholder until the real server exists: accepts connections and closes them right away, so the
 // container and deploy checks have something to connect to.
-namespace {
+namespace
+{
 
-constexpr asio::ip::port_type port = 7777;
+constexpr asio::ip::port_type port{7777};
 
 asio::awaitable<void> accept_connections(asio::ip::tcp::acceptor& acceptor)
 {
@@ -31,7 +32,7 @@ int main(int argc, char* argv[])
         return 0;
     }
 
-    asio::io_context io;
+    asio::io_context        io{};
     asio::ip::tcp::acceptor acceptor{io, {asio::ip::tcp::v4(), port}};
 
     asio::signal_set signals{io, SIGINT, SIGTERM};

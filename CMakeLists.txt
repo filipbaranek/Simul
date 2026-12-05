@@ -26,6 +26,7 @@ option(SIMUL_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" ${PROJECT_IS
 set(SIMUL_BUILD_SHA "unknown" CACHE STRING "Git commit this build comes from")
 
 include(${PROJECT_SOURCE_DIR}/cmake/compiler-warnings.cmake)
+include(${PROJECT_SOURCE_DIR}/cmake/include-prefix.cmake)
 include(${PROJECT_SOURCE_DIR}/cmake/dependencies.cmake)
 
 add_subdirectory(libs/common)

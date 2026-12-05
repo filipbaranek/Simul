@@ -3,7 +3,7 @@ add_library(simul-server-core STATIC
     src/placeholder.cpp)
 add_library(simul::server_core ALIAS simul-server-core)
 
-target_include_directories(simul-server-core PUBLIC include)
+simul_include_prefix(simul-server-core server-core)
 target_compile_features(simul-server-core PUBLIC cxx_std_20)
 target_link_libraries(simul-server-core PUBLIC simul::net simul::common)
 simul_set_warnings(simul-server-core)

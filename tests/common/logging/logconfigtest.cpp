@@ -7,8 +7,8 @@
 #include <cstdlib>
 #include <stdexcept>
 
-using simul::common::kLevelCount;
-using simul::common::kModuleCount;
+using simul::common::LEVEL_COUNT;
+using simul::common::MODULE_COUNT;
 using simul::common::Level;
 using simul::common::LogConfig;
 using simul::common::Module;
@@ -18,11 +18,11 @@ using simul::common::toString;
 
 TEST_CASE("level and module names round-trip")
 {
-    for (std::size_t i{}; i < kLevelCount; ++i) {
+    for (std::size_t i{}; i < LEVEL_COUNT; ++i) {
         const auto level{static_cast<Level>(i)};
         CHECK(parseLevel(toString(level)) == level);
     }
-    for (std::size_t i{}; i < kModuleCount; ++i) {
+    for (std::size_t i{}; i < MODULE_COUNT; ++i) {
         const auto module{static_cast<Module>(i)};
         CHECK(parseModule(toString(module)) == module);
     }
@@ -34,6 +34,7 @@ TEST_CASE("unknown names are not parsed")
     CHECK_FALSE(parseLevel("INFO"));
     CHECK_FALSE(parseLevel(""));
     CHECK_FALSE(parseModule("metrics"));
+    CHECK_FALSE(parseModule("lobby"));
 }
 
 TEST_CASE("Count has no name")
@@ -47,7 +48,7 @@ TEST_CASE("an empty spec gives the defaults")
 {
     const auto config{LogConfig::fromSpec("")};
     CHECK(config.defaultLevel() == Level::Info);
-    for (std::size_t i{}; i < kModuleCount; ++i) {
+    for (std::size_t i{}; i < MODULE_COUNT; ++i) {
         CHECK(config.levelFor(static_cast<Module>(i)) == Level::Info);
     }
     CHECK(config.toStdout());
@@ -56,18 +57,18 @@ TEST_CASE("an empty spec gives the defaults")
 
 TEST_CASE("a spec sets the default level and module overrides")
 {
-    const auto config{LogConfig::fromSpec("warn,net=debug, lobby = error ,")};
+    const auto config{LogConfig::fromSpec("warn,net=debug, protocol = error ,")};
     CHECK(config.defaultLevel() == Level::Warn);
     CHECK(config.levelFor(Module::Net) == Level::Debug);
-    CHECK(config.levelFor(Module::Lobby) == Level::Error);
+    CHECK(config.levelFor(Module::Protocol) == Level::Error);
     CHECK(config.levelFor(Module::Server) == Level::Warn);
 }
 
 TEST_CASE("module overrides alone keep the default level")
 {
-    const auto config{LogConfig::fromSpec("auth=off")};
+    const auto config{LogConfig::fromSpec("bot=off")};
     CHECK(config.defaultLevel() == Level::Info);
-    CHECK(config.levelFor(Module::Auth) == Level::Off);
+    CHECK(config.levelFor(Module::Bot) == Level::Off);
 }
 
 TEST_CASE("an invalid spec throws and names the bad value")

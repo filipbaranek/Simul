@@ -3,7 +3,9 @@ add_executable(simul-tests
     common/logging/logconfigtest.cpp
     common/logging/logtest.cpp
     protocol/identifiers/lobbycodetest.cpp
-    protocol/identifiers/typestest.cpp)
+    protocol/identifiers/typestest.cpp
+    protocol/serialization/binaryreadertest.cpp
+    protocol/serialization/binarywritertest.cpp)
 
 # Linking the libraries proves that a test binary can use them.
 target_link_libraries(simul-tests PRIVATE Catch2::Catch2WithMain simul::common simul::protocol)

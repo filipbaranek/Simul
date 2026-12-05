@@ -8,6 +8,8 @@ services:
     restart: always
     ports:
       - ${SIMUL_PUBLIC_PORT:?SIMUL_PUBLIC_PORT is not set}:7777
+    environment:
+      SIMUL_LOG_LEVEL: ${SIMUL_LOG_LEVEL:-info}
     volumes:
       - data:/var/lib/simul
     stop_grace_period: 10s

@@ -59,6 +59,9 @@ with the secret `SSH_PRIVATE_KEY` (the CI deploy key) and the variable `SIMUL_PU
 - **Roll back on the server:** `bash ~/simul/<environment>/deploy.sh <environment> rollback` restores
   the state before the last deploy (once; the snapshot is used up).
 - **Logs:** `podman logs simul-<environment>_server_1`.
+- **Log level:** set `SIMUL_LOG_LEVEL` in `~/simul/<environment>/.env` (see [`.env.example`](.env.example);
+  deploys keep it), then `cd ~/simul/<environment> && podman-compose up -d --force-recreate`. This
+  restarts the server and ends its lobbies. An invalid value makes the server exit at startup.
 - **Backup:** `deploy/backup.sh` on your own machine copies each environment's `.env` and data
   volume; the restore steps are in the script.
 - Never run `podman-compose down -v`: it deletes the data volume.

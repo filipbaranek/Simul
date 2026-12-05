@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4 AS build
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
@@ -19,7 +19,7 @@ RUN cmake --preset release \
     && cmake --build --preset release --target simul-server
 
 # Same Debian release as the build stage, so the glibc and libstdc++ the binary needs are present.
-FROM docker.io/library/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
 RUN useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin simul \
     && install -d -o simul -g simul /var/lib/simul

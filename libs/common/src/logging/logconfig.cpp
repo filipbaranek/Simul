@@ -18,7 +18,7 @@ using namespace std::string_view_literals;
 template <typename Enum, std::size_t N>
 using NameTable = std::array<std::pair<std::string_view, Enum>, N>;
 
-constexpr NameTable<Level, kLevelCount> kLevelNames{{
+constexpr NameTable<Level, LEVEL_COUNT> LEVEL_NAMES{{
     {"debug"sv, Level::Debug},
     {"info"sv, Level::Info},
     {"warn"sv, Level::Warn},
@@ -27,12 +27,13 @@ constexpr NameTable<Level, kLevelCount> kLevelNames{{
     {"off"sv, Level::Off},
 }};
 
-constexpr NameTable<Module, kModuleCount> kModuleNames{{
+constexpr NameTable<Module, MODULE_COUNT> MODULE_NAMES{{
+    {"common"sv, Module::Common},
+    {"protocol"sv, Module::Protocol},
     {"net"sv, Module::Net},
     {"server"sv, Module::Server},
-    {"lobby"sv, Module::Lobby},
-    {"auth"sv, Module::Auth},
     {"client"sv, Module::Client},
+    {"bot"sv, Module::Bot},
 }};
 
 // Entry i must hold enum value i and a name, so a missing or misplaced entry fails to compile.
@@ -46,8 +47,8 @@ constexpr bool coversEveryValue(const NameTable<Enum, N>& table)
     }
     return true;
 }
-static_assert(coversEveryValue(kLevelNames), "kLevelNames must name every Level, in order");
-static_assert(coversEveryValue(kModuleNames), "kModuleNames must name every Module, in order");
+static_assert(coversEveryValue(LEVEL_NAMES), "LEVEL_NAMES must name every Level, in order");
+static_assert(coversEveryValue(MODULE_NAMES), "MODULE_NAMES must name every Module, in order");
 
 template <typename Enum, std::size_t N>
 std::string_view nameOf(const NameTable<Enum, N>& table, Enum value)
@@ -83,12 +84,12 @@ std::string listNames(const NameTable<Enum, N>& table)
 
 std::string_view trim(std::string_view text)
 {
-    constexpr auto whitespace{" \t"sv};
-    const auto     first{text.find_first_not_of(whitespace)};
+    constexpr auto WHITESPACE{" \t"sv};
+    const auto     first{text.find_first_not_of(WHITESPACE)};
     if (first == std::string_view::npos) {
         return {};
     }
-    const auto last{text.find_last_not_of(whitespace)};
+    const auto last{text.find_last_not_of(WHITESPACE)};
     return text.substr(first, last - first + 1);
 }
 
@@ -98,7 +99,7 @@ Level requireLevel(std::string_view name)
         return *level;
     }
     throw std::invalid_argument(
-        "unknown log level '" + std::string{name} + "' (expected " + listNames(kLevelNames) + ")");
+        "unknown log level '" + std::string{name} + "' (expected " + listNames(LEVEL_NAMES) + ")");
 }
 
 Module requireModule(std::string_view name)
@@ -106,30 +107,30 @@ Module requireModule(std::string_view name)
     if (const auto module{parseModule(name)}) {
         return *module;
     }
-    throw std::invalid_argument(
-        "unknown log module '" + std::string{name} + "' (expected " + listNames(kModuleNames) + ")");
+    throw std::invalid_argument("unknown log module '" + std::string{name} + "' (expected "
+                                + listNames(MODULE_NAMES) + ")");
 }
 
 } // namespace
 
 std::string_view toString(Level level)
 {
-    return nameOf(kLevelNames, level);
+    return nameOf(LEVEL_NAMES, level);
 }
 
 std::string_view toString(Module module)
 {
-    return nameOf(kModuleNames, module);
+    return nameOf(MODULE_NAMES, module);
 }
 
 std::optional<Level> parseLevel(std::string_view name)
 {
-    return valueOf(kLevelNames, name);
+    return valueOf(LEVEL_NAMES, name);
 }
 
 std::optional<Module> parseModule(std::string_view name)
 {
-    return valueOf(kModuleNames, name);
+    return valueOf(MODULE_NAMES, name);
 }
 
 LogConfig LogConfig::fromSpec(std::string_view spec)
@@ -162,43 +163,43 @@ LogConfig LogConfig::fromEnv()
 
 Level LogConfig::defaultLevel() const
 {
-    return m_defaultLevel;
+    return _defaultLevel;
 }
 
 void LogConfig::setDefaultLevel(Level level)
 {
-    m_defaultLevel = level;
+    _defaultLevel = level;
 }
 
 Level LogConfig::levelFor(Module module) const
 {
-    const auto it{m_moduleLevels.find(module)};
-    return it != m_moduleLevels.end() ? it->second : m_defaultLevel;
+    const auto it{_moduleLevels.find(module)};
+    return it != _moduleLevels.end() ? it->second : _defaultLevel;
 }
 
 void LogConfig::setModuleLevel(Module module, Level level)
 {
-    m_moduleLevels[module] = level;
+    _moduleLevels[module] = level;
 }
 
 bool LogConfig::toStdout() const
 {
-    return m_toStdout;
+    return _toStdout;
 }
 
 void LogConfig::setToStdout(bool enabled)
 {
-    m_toStdout = enabled;
+    _toStdout = enabled;
 }
 
 bool LogConfig::async() const
 {
-    return m_async;
+    return _async;
 }
 
 void LogConfig::setAsync(bool enabled)
 {
-    m_async = enabled;
+    _async = enabled;
 }
 
 } // namespace simul::common

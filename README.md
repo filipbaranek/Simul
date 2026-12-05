@@ -100,3 +100,40 @@ tests/      unit tests (simul-tests)
 cmake/      CMake helper modules (dependencies, compiler warnings)
 deploy/     deployment configuration (Docker Compose)
 ```
+
+C++ code lives only in these places:
+
+| Code | Location | Included as |
+|---|---|---|
+| Library header | `libs/<lib>/include/<feature>/<name>.hpp` | `<simul/<lib>/<feature>/<name>.hpp>` |
+| Library source | `libs/<lib>/src/<feature>/<name>.cpp` | |
+| Executable | `apps/<app>/src/<name>.cpp` | |
+| Unit test | `tests/<lib>/<feature>/<name>test.cpp` | |
+
+The `simul/<lib>/` prefix exists only in the build tree (see `cmake/include-prefix.cmake`), so Simul's
+headers cannot clash with a host project's headers of the same name.
+
+### Logging modules
+
+Every library and executable logs to its own module, with its own level in `SIMUL_LOG_LEVEL`
+(e.g. `info,net=debug`). The `SIMUL_LOG_*` macros take the module from the path of the file they are
+used in:
+
+| Path | Module |
+|---|---|
+| `libs/common/`, `tests/common/` | `common` |
+| `libs/protocol/`, `tests/protocol/` | `protocol` |
+| `libs/net/`, `tests/net/` | `net` |
+| `libs/server-core/`, `apps/simul-server/`, `tests/server-core/` | `server` |
+| `libs/client/`, `tests/client/` | `client` |
+| `apps/simul-bot/` | `bot` |
+
+```cpp
+SIMUL_LOG_INFO << "accepted connection from " << endpoint;     // module from the file's path
+SIMUL_LOG_WARN_TO(Module::Client) << "reconnecting";           // explicit module
+```
+
+Logging from a file outside these folders does not compile. A new library or executable needs a
+`Module` value and a row in `MODULE_PATHS` (`libs/common/include/logging/log.hpp`), and its name in
+`MODULE_NAMES` (`libs/common/src/logging/logconfig.cpp`). Code outside Simul, such as a host
+application's plugin, uses the explicit `_TO` macros.

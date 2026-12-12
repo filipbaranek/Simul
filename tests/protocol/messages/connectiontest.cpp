@@ -55,10 +55,12 @@ T roundTripped(const T& message)
 
 TEST_CASE("Ping and Pong are the nonce, then the time")
 {
+    // clang-format off
     const auto expected{bytes({
         0x04, 0x03, 0x02, 0x01,                         // nonce
         0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // time
     })};
+    // clang-format on
     CHECK(encoded(Ping{0x01020304, 5}) == expected);
     CHECK(encoded(Pong{0x01020304, 5}) == expected);
 }
@@ -71,11 +73,13 @@ TEST_CASE("Disconnect is its reason in one byte")
 
 TEST_CASE("RequestFailed is the request id, code, then message")
 {
+    // clang-format off
     const auto expected{bytes({
         0x07, 0x00, 0x00, 0x00, // request id
         0x01,                   // code
         0x02, 'n', 'o',         // message
     })};
+    // clang-format on
     CHECK(encoded(RequestFailed{7, ErrorCode::InvalidRequest, "no"}) == expected);
 }
 

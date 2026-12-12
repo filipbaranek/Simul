@@ -75,7 +75,7 @@ int main(int argc, char* argv[])
 
     Log::init(config);
     int exitCode{};
-    
+
     try {
         run();
     } catch (const std::exception& e) {

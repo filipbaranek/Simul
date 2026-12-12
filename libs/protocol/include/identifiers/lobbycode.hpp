@@ -14,7 +14,7 @@ namespace simul::protocol
 class LobbyCode
 {
 public:
-    static constexpr std::size_t LENGTH{6};
+    static constexpr std::size_t      LENGTH{6};
     /// @brief Characters a code may contain: digits and uppercase letters without the easily
     ///        confused 0/O and 1/I. 32 characters, so 32^6 (about 10^9) codes.
     static constexpr std::string_view ALPHABET{"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"};

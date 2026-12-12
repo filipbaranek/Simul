@@ -7,11 +7,11 @@
 #include <cstdlib>
 #include <stdexcept>
 
-using simul::common::LEVEL_COUNT;
-using simul::common::MODULE_COUNT;
 using simul::common::Level;
+using simul::common::LEVEL_COUNT;
 using simul::common::LogConfig;
 using simul::common::Module;
+using simul::common::MODULE_COUNT;
 using simul::common::parseLevel;
 using simul::common::parseModule;
 using simul::common::toString;

@@ -87,7 +87,10 @@ void Log::init(const LogConfig& config, std::vector<spdlog::sink_ptr> extraSinks
             // A full queue drops the oldest messages rather than block the caller (on the server,
             // the network thread).
             logger = std::make_shared<spdlog::async_logger>(
-                std::move(name), sinks.begin(), sinks.end(), _threadPool,
+                std::move(name),
+                sinks.begin(),
+                sinks.end(),
+                _threadPool,
                 spdlog::async_overflow_policy::overrun_oldest);
         } else {
             logger = std::make_shared<spdlog::logger>(std::move(name), sinks.begin(), sinks.end());
@@ -117,15 +120,18 @@ spdlog::logger& Log::get(Module module)
 
 void Log::setLevel(Module module, Level level)
 {
-    if (spdlog::logger* logger{loggerFor(module)}) {
+    if (auto* logger{loggerFor(module)}) {
         logger->set_level(toSpdlog(level));
     }
 }
 
-LogLine::LogLine(spdlog::logger&           logger,
-                 spdlog::level::level_enum level,
-                 spdlog::source_loc        location)
-    : _location{location}, _logger{&logger}, _level{level}
+LogLine::LogLine(
+    spdlog::logger&           logger,
+    spdlog::level::level_enum level,
+    spdlog::source_loc        location)
+    : _location{location}
+    , _logger{&logger}
+    , _level{level}
 {
 }
 

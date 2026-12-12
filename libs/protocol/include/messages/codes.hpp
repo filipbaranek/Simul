@@ -18,7 +18,7 @@ enum class DisconnectReason : std::uint8_t
     Kicked,             ///< Removed by the server or an administrator.
     SlowConsumer,       ///< The peer didn't read fast enough and its send queue overflowed.
     IoError,            ///< The connection broke (reset, unreachable); never sent by the peer.
-    Count // keep last
+    Count               // keep last
 };
 
 /// @brief Why a request failed (RequestFailed, later also responses such as AuthResponse).
@@ -27,7 +27,7 @@ enum class ErrorCode : std::uint8_t
 {
     Internal,       ///< An unexpected failure on the server.
     InvalidRequest, ///< The request is malformed or not allowed in the session's current state.
-    Count // keep last
+    Count           // keep last
 };
 
 } // namespace simul::protocol

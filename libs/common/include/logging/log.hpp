@@ -93,8 +93,9 @@ constexpr Module findModule(std::string_view file)
     Module      found{Module::Count};
     std::size_t foundAt{};
     for (const auto& [path, module] : MODULE_PATHS) {
-        for (auto at{file.rfind(path)}; at != std::string_view::npos;
-             at = at > 0 ? file.rfind(path, at - 1) : std::string_view::npos) {
+        for (
+            auto at{file.rfind(path)}; at != std::string_view::npos;
+            at = at > 0 ? file.rfind(path, at - 1) : std::string_view::npos) {
             // Whole folder names only: "mylibs/net/" is not "libs/net/".
             if (at == 0 || file[at - 1] == '/') {
                 if (found == Module::Count || at > foundAt) {
@@ -139,12 +140,15 @@ public:
 ///        SIMUL_LOG_AT(Module::Net, spdlog::level::info) << "connected " << endpoint;
 /// @note When the level is disabled, nothing after the macro is evaluated. @p module is evaluated
 ///       twice.
-#define SIMUL_LOG_AT(module, level)                                                                         \
-    !::simul::common::Log::get(module).should_log(level)                                                    \
-        ? static_cast<void>(0)                                                                              \
-        : ::simul::common::detail::Voidify{} &                                                              \
-              ::simul::common::LogLine{::simul::common::Log::get(module), level,                            \
-                                       ::spdlog::source_loc{__FILE__, __LINE__, SPDLOG_FUNCTION}}.stream()
+// clang-format off
+#define SIMUL_LOG_AT(module, level)                                                                \
+    !::simul::common::Log::get(module).should_log(level)                                           \
+        ? static_cast<void>(0)                                                                     \
+        : ::simul::common::detail::Voidify{} & ::simul::common::LogLine{                           \
+              ::simul::common::Log::get(module),                                                   \
+              level,                                                                               \
+              ::spdlog::source_loc{__FILE__, __LINE__, SPDLOG_FUNCTION}}.stream()
+// clang-format on
 
 /// @brief Module of the file the macro is used in; a compile error outside MODULE_PATHS.
 #define SIMUL_LOG_MODULE ::simul::common::detail::moduleFromPath(__FILE__)

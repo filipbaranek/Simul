@@ -91,6 +91,21 @@ ctest --preset debug
 
 Available presets: `debug`, `release`, `asan` (AddressSanitizer + UndefinedBehaviorSanitizer).
 
+## Formatting
+
+C++ code is formatted by clang-format (`.clang-format`), version pinned in
+`.pre-commit-config.yaml`. Install [pre-commit](https://pre-commit.com) and enable the hook once
+per clone:
+
+```sh
+pre-commit install
+```
+
+A commit with unformatted C++ is then rejected and the files are fixed in place; add them again
+and commit. `pre-commit run --all-files` formats the whole repository. CI runs the same check.
+`// clang-format off` / `// clang-format on` keep hand-made layouts, e.g. byte lists grouped per
+field in tests.
+
 ## Repository layout
 
 ```

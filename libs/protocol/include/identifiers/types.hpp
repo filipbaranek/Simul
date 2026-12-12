@@ -91,8 +91,8 @@ struct std::hash<simul::protocol::ObjectId>
         // boost::hash_combine: std::hash of an integer is the identity in libstdc++, so the two
         // parts are mixed rather than XORed (which would map {a, b} and {b, a} to the same value).
         std::size_t seed{std::hash<std::uint64_t>{}(id.local)};
-        seed ^= std::hash<simul::protocol::ClientId>{}(id.origin) + 0x9e3779b97f4a7c15
-                + (seed << 6) + (seed >> 2);
+        seed ^= std::hash<simul::protocol::ClientId>{}(id.origin) + 0x9e3779b97f4a7c15 + (seed << 6)
+            + (seed >> 2);
         return seed;
     }
 };

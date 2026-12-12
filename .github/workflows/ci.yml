@@ -16,6 +16,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check formatting
+        run: pipx run pre-commit==4.7.0 run --all-files --show-diff-on-failure
+
   unit:
     name: unit (${{ matrix.name }})
     # Pinned: GCC 14 and Clang 18 are the minimum supported compilers.

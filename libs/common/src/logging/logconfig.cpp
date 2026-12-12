@@ -107,8 +107,9 @@ Module requireModule(std::string_view name)
     if (const auto module{parseModule(name)}) {
         return *module;
     }
-    throw std::invalid_argument("unknown log module '" + std::string{name} + "' (expected "
-                                + listNames(MODULE_NAMES) + ")");
+    throw std::invalid_argument(
+        "unknown log module '" + std::string{name} + "' (expected " + listNames(MODULE_NAMES)
+        + ")");
 }
 
 } // namespace

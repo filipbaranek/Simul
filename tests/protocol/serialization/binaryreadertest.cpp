@@ -254,8 +254,9 @@ TEST_CASE("an error names the value and where it starts")
     const auto   input{bytes({0x01, 0x02, 0x03})};
     BinaryReader reader{input};
     reader.readU8();
-    CHECK_THROWS_WITH(reader.readU32(),
-                      Catch::Matchers::ContainsSubstring("u32 at byte 1: needs 4 bytes, 2 left"));
+    CHECK_THROWS_WITH(
+        reader.readU32(),
+        Catch::Matchers::ContainsSubstring("u32 at byte 1: needs 4 bytes, 2 left"));
 }
 
 TEST_CASE("a length over the limit fails")
@@ -334,15 +335,15 @@ TEST_CASE("valid UTF-8 is accepted at every sequence length boundary")
 TEST_CASE("invalid UTF-8 fails")
 {
     const std::string_view invalid[]{
-        "\x80",             // continuation byte without a lead
-        "\xc3",             // sequence cut short
-        "\xc3\x28",         // lead followed by a non-continuation byte
-        "\xc0\xaf",         // overlong '/'
-        "\xe0\x80\xaf",     // overlong '/'
-        "\xf0\x80\x80\xaf", // overlong '/'
-        "\xed\xa0\x80",     // U+D800, a surrogate
-        "\xed\xbf\xbf",     // U+DFFF, a surrogate
-        "\xf4\x90\x80\x80", // U+110000, above the Unicode range
+        "\x80",                 // continuation byte without a lead
+        "\xc3",                 // sequence cut short
+        "\xc3\x28",             // lead followed by a non-continuation byte
+        "\xc0\xaf",             // overlong '/'
+        "\xe0\x80\xaf",         // overlong '/'
+        "\xf0\x80\x80\xaf",     // overlong '/'
+        "\xed\xa0\x80",         // U+D800, a surrogate
+        "\xed\xbf\xbf",         // U+DFFF, a surrogate
+        "\xf4\x90\x80\x80",     // U+110000, above the Unicode range
         "\xf8\x88\x80\x80\x80", // the old 5-byte form
         "\xff",
     };

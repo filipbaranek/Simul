@@ -15,8 +15,8 @@ constexpr std::uint8_t  CONTINUATION{0x80};
 
 [[noreturn]] void fail(const char* what, std::size_t position, std::string_view problem)
 {
-    throw DecodeError{std::string{what} + " at byte " + std::to_string(position) + ": "
-                      + std::string{problem}};
+    throw DecodeError{
+        std::string{what} + " at byte " + std::to_string(position) + ": " + std::string{problem}};
 }
 
 // Well-formed UTF-8 per RFC 3629: no overlong forms, no surrogates (U+D800..U+DFFF), nothing above
@@ -71,7 +71,8 @@ bool isValidUtf8(std::span<const std::byte> text)
 
 } // namespace
 
-BinaryReader::BinaryReader(std::span<const std::byte> data) : _data{data}
+BinaryReader::BinaryReader(std::span<const std::byte> data)
+    : _data{data}
 {
 }
 
@@ -171,8 +172,10 @@ std::size_t BinaryReader::remaining() const
 std::span<const std::byte> BinaryReader::take(std::size_t count, const char* what)
 {
     if (count > remaining()) {
-        fail(what, _position,
-             "needs " + std::to_string(count) + " bytes, " + std::to_string(remaining()) + " left");
+        fail(
+            what,
+            _position,
+            "needs " + std::to_string(count) + " bytes, " + std::to_string(remaining()) + " left");
     }
     const auto bytes{_data.subspan(_position, count)};
     _position += count;
@@ -184,9 +187,10 @@ std::span<const std::byte> BinaryReader::takeSized(std::size_t maxLength, const 
     const std::size_t   start{_position};
     const std::uint64_t length{readVarUint()};
     if (length > maxLength) {
-        fail(what, start,
-             "length " + std::to_string(length) + " is over the limit "
-                 + std::to_string(maxLength));
+        fail(
+            what,
+            start,
+            "length " + std::to_string(length) + " is over the limit " + std::to_string(maxLength));
     }
     return take(static_cast<std::size_t>(length), what);
 }

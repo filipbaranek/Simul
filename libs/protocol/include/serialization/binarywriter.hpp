@@ -1,6 +1,7 @@
 #pragma once
 
 #include <simul/protocol/identifiers/types.hpp>
+#include <simul/protocol/serialization/wireenum.hpp>
 
 #include <cstddef>
 #include <cstdint>
@@ -35,6 +36,13 @@ public:
 
     /// @brief Writes the length as a varuint, then the bytes.
     void writeBytes(std::span<const std::byte> value);
+
+    /// @brief Writes the enum's value as one byte.
+    template <WireEnum E>
+    void writeEnum(E value)
+    {
+        writeU8(static_cast<std::uint8_t>(value));
+    }
 
     /// @brief Moves the written bytes out, leaving the writer empty.
     Bytes take();

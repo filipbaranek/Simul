@@ -1,6 +1,7 @@
 #pragma once
 
 #include <simul/protocol/identifiers/types.hpp>
+#include <simul/protocol/serialization/wireenum.hpp>
 
 #include <cstddef>
 #include <cstdint>
@@ -47,10 +48,21 @@ public:
     /// @throws DecodeError if the length is over @p maxLength or the remaining input.
     Bytes readBytes(std::size_t maxLength);
 
+    /// @brief Reads an enum written by BinaryWriter::writeEnum().
+    /// @throws DecodeError if no byte remains or the value is not below `E::Count`.
+    template <WireEnum E>
+    E readEnum()
+    {
+        return static_cast<E>(readEnumValue(static_cast<std::uint8_t>(E::Count)));
+    }
+
     /// @brief Number of bytes not read yet.
     std::size_t remaining() const;
 
 private:
+    // One byte, checked to be below count.
+    std::uint8_t readEnumValue(std::uint8_t count);
+
     // The next count bytes; throws if fewer remain.
     std::span<const std::byte> take(std::size_t count, const char* what);
 

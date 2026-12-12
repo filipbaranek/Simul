@@ -4,6 +4,10 @@ add_executable(simul-tests
     common/logging/logtest.cpp
     protocol/identifiers/lobbycodetest.cpp
     protocol/identifiers/typestest.cpp
+    protocol/messages/boundedstringtest.cpp
+    protocol/messages/connectiontest.cpp
+    protocol/messages/handshaketest.cpp
+    protocol/messages/messagecodectest.cpp
     protocol/serialization/binaryreadertest.cpp
     protocol/serialization/binarywritertest.cpp)
 

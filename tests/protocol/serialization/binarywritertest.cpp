@@ -23,6 +23,14 @@ Bytes bytes(std::initializer_list<int> values)
     return result;
 }
 
+enum class Color : std::uint8_t
+{
+    Red,
+    Green,
+    Blue,
+    Count // keep last
+};
+
 } // namespace
 
 TEST_CASE("fixed-width integers are little-endian")
@@ -98,4 +106,12 @@ TEST_CASE("take empties the writer")
 
     writer.writeU8(2);
     CHECK(writer.take() == bytes({0x02}));
+}
+
+TEST_CASE("an enum is its value in one byte")
+{
+    BinaryWriter writer{};
+    writer.writeEnum(Color::Red);
+    writer.writeEnum(Color::Blue);
+    CHECK(writer.take() == bytes({0x00, 0x02}));
 }

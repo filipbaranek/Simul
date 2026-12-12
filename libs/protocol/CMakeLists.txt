@@ -1,6 +1,9 @@
 # Pure library: messages, serialisation and framing, no sockets.
 add_library(simul-protocol STATIC
     src/identifiers/lobbycode.cpp
+    src/messages/connection.cpp
+    src/messages/handshake.cpp
+    src/messages/messagecodec.cpp
     src/serialization/binaryreader.cpp
     src/serialization/binarywriter.cpp)
 add_library(simul::protocol ALIAS simul-protocol)

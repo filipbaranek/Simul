@@ -150,6 +150,19 @@ Bytes BinaryReader::readBytes(std::size_t maxLength)
     return Bytes{bytes.begin(), bytes.end()};
 }
 
+std::uint8_t BinaryReader::readEnumValue(std::uint8_t count)
+{
+    const std::size_t  start{_position};
+    const std::uint8_t value{readLittleEndian<std::uint8_t>("enum")};
+    if (value >= count) {
+        fail(
+            "enum",
+            start,
+            "value " + std::to_string(value) + " is not below " + std::to_string(count));
+    }
+    return value;
+}
+
 std::size_t BinaryReader::remaining() const
 {
     return _data.size() - _position;

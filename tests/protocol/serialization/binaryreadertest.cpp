@@ -17,6 +17,7 @@ using simul::protocol::BinaryReader;
 using simul::protocol::BinaryWriter;
 using simul::protocol::Bytes;
 using simul::protocol::DecodeError;
+using simul::protocol::WireEnum;
 
 namespace
 {
@@ -32,6 +33,30 @@ Bytes bytes(std::initializer_list<int> values)
 
 template <typename T>
 using Max = std::numeric_limits<T>;
+
+enum class Color : std::uint8_t
+{
+    Red,
+    Green,
+    Blue,
+    Count // keep last
+};
+
+enum class NoCount : std::uint8_t
+{
+    A,
+    B
+};
+
+enum class TooWide : std::uint16_t
+{
+    A,
+    Count // keep last
+};
+
+static_assert(WireEnum<Color>);
+static_assert(!WireEnum<NoCount>);
+static_assert(!WireEnum<TooWide>);
 
 // Writes one value of every kind, so tests can cut the result anywhere.
 Bytes everyKind()
@@ -209,6 +234,7 @@ TEST_CASE("every read fails on empty input")
     CHECK_THROWS_AS(reader.readVarUint(), DecodeError);
     CHECK_THROWS_AS(reader.readString(10), DecodeError);
     CHECK_THROWS_AS(reader.readBytes(10), DecodeError);
+    CHECK_THROWS_AS(reader.readEnum<Color>(), DecodeError);
 }
 
 TEST_CASE("input cut at any position fails instead of reading past the end")
@@ -323,5 +349,29 @@ TEST_CASE("invalid UTF-8 fails")
     for (const auto text : invalid) {
         CAPTURE(text);
         CHECK_THROWS_AS(decodeString(text), DecodeError);
+    }
+}
+
+TEST_CASE("enum values below Count are read")
+{
+    const auto   input{bytes({0x00, 0x01, 0x02})};
+    BinaryReader reader{input};
+    CHECK(reader.readEnum<Color>() == Color::Red);
+    CHECK(reader.readEnum<Color>() == Color::Green);
+    CHECK(reader.readEnum<Color>() == Color::Blue);
+    CHECK(reader.remaining() == 0);
+}
+
+TEST_CASE("enum values from Count up fail")
+{
+    for (const int value : {3, 4, 0xff}) {
+        CAPTURE(value);
+        const auto   input{bytes({0x00, value})};
+        BinaryReader reader{input};
+        reader.readU8();
+        CHECK_THROWS_WITH(
+            reader.readEnum<Color>(),
+            Catch::Matchers::ContainsSubstring(
+                "enum at byte 1: value " + std::to_string(value) + " is not below 3"));
     }
 }

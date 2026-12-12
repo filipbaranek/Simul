@@ -34,10 +34,13 @@ std::vector<Captured> captured(RingSink& sink)
 {
     std::vector<Captured> result{};
     for (const auto& msg : sink.last_raw()) {
-        result.push_back({std::string{msg.logger_name.data(), msg.logger_name.size()}, msg.level,
-                          std::string{msg.payload.data(), msg.payload.size()},
-                          msg.source.filename != nullptr ? msg.source.filename : "",
-                          msg.source.line});
+        result.push_back(
+            Captured{
+                std::string{msg.logger_name.data(), msg.logger_name.size()},
+                msg.level,
+                std::string{msg.payload.data(), msg.payload.size()},
+                msg.source.filename != nullptr ? msg.source.filename : "",
+                msg.source.line});
     }
     return result;
 }
@@ -55,7 +58,8 @@ LogConfig testConfig(std::string_view spec = "")
 class CapturingLog
 {
 public:
-    explicit CapturingLog(const LogConfig& config) : _sink{std::make_shared<RingSink>(100)}
+    explicit CapturingLog(const LogConfig& config)
+        : _sink{std::make_shared<RingSink>(100)}
     {
         Log::init(config, {_sink});
     }
@@ -218,31 +222,33 @@ TEST_CASE("async logging writes out every queued message on shutdown")
 TEST_CASE("the module is found from the source path")
 {
     // Sources and headers in the repo, absolute or relative.
-    STATIC_REQUIRE(findModule("/home/u/Simul/libs/net/src/connection/connection.cpp")
-                   == Module::Net);
+    STATIC_REQUIRE(
+        findModule("/home/u/Simul/libs/net/src/connection/connection.cpp") == Module::Net);
     STATIC_REQUIRE(findModule("libs/protocol/include/codec/codec.hpp") == Module::Protocol);
     STATIC_REQUIRE(findModule("/src/apps/simul-server/src/main.cpp") == Module::Server);
     STATIC_REQUIRE(findModule("/src/apps/simul-bot/src/main.cpp") == Module::Bot);
-    STATIC_REQUIRE(findModule("/home/u/Simul/tests/server-core/lobby/lobbytest.cpp")
-                   == Module::Server);
+    STATIC_REQUIRE(
+        findModule("/home/u/Simul/tests/server-core/lobby/lobbytest.cpp") == Module::Server);
 
     // A header seen through the include prefix in the build tree.
     STATIC_REQUIRE(
-        findModule("/home/u/Simul/build/release/libs/server-core/prefixed-include/simul/"
-                   "server-core/lobby/lobby.hpp")
+        findModule(
+            "/home/u/Simul/build/release/libs/server-core/prefixed-include/simul/"
+            "server-core/lobby/lobby.hpp")
         == Module::Server);
 
     // Simul as a submodule of another project, inside folders whose names look like ours.
-    STATIC_REQUIRE(findModule("/home/u/SurfaceEditor/external/simul/libs/client/src/client.cpp")
-                   == Module::Client);
-    STATIC_REQUIRE(findModule("/home/u/libs/net/work/Simul/libs/client/src/client.cpp")
-                   == Module::Client);
+    STATIC_REQUIRE(
+        findModule("/home/u/SurfaceEditor/external/simul/libs/client/src/client.cpp")
+        == Module::Client);
+    STATIC_REQUIRE(
+        findModule("/home/u/libs/net/work/Simul/libs/client/src/client.cpp") == Module::Client);
 }
 
 TEST_CASE("a path outside the table has no module")
 {
-    STATIC_REQUIRE(findModule("/home/u/SurfaceEditor/Plugins/Collaboration/plugin.cpp")
-                   == Module::Count);
+    STATIC_REQUIRE(
+        findModule("/home/u/SurfaceEditor/Plugins/Collaboration/plugin.cpp") == Module::Count);
     STATIC_REQUIRE(findModule("/home/u/Simul/tests/smoketest.cpp") == Module::Count);
     STATIC_REQUIRE(findModule("/home/u/mylibs/net/src/x.cpp") == Module::Count);
     STATIC_REQUIRE(findModule("") == Module::Count);

@@ -40,21 +40,25 @@ Bytes encoded(const T& message)
 
 TEST_CASE("Hello is the protocol version, then the client name")
 {
+    // clang-format off
     const auto expected{bytes({
         0x02, 0x01,     // protocol version
         0x02, 'a', 'b', // client name
     })};
+    // clang-format on
     CHECK(encoded(Hello{0x0102, "ab"}) == expected);
 }
 
 TEST_CASE("Welcome is the protocol version, frame size, heartbeat interval, then server version")
 {
+    // clang-format off
     const auto expected{bytes({
         0x01, 0x00,             // protocol version
         0x00, 0x00, 0x01, 0x00, // max frame size
         0x88, 0x13, 0x00, 0x00, // heartbeat interval
         0x03, '0', '.', '2',    // server version
     })};
+    // clang-format on
     CHECK(encoded(Welcome{1, 0x00010000, 5000, "0.2"}) == expected);
 }
 

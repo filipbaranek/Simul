@@ -41,11 +41,15 @@ TEST_CASE("fixed-width integers are little-endian")
     writer.writeU32(0x12345678);
     writer.writeU64(0x0102030405060708);
 
-    CHECK(writer.take()
-          == bytes({0xab,                                            // u8
-                    0x34, 0x12,                                      // u16
-                    0x78, 0x56, 0x34, 0x12,                          // u32
-                    0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01})); // u64
+    // clang-format off
+    const auto expected{bytes({
+        0xab,                                           // u8
+        0x34, 0x12,                                     // u16
+        0x78, 0x56, 0x34, 0x12,                         // u32
+        0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, // u64
+    })};
+    // clang-format on
+    CHECK(writer.take() == expected);
 }
 
 TEST_CASE("a float is its IEEE 754 bits, little-endian")
@@ -72,8 +76,9 @@ TEST_CASE("a varuint uses 7 bits per byte, low bits first, in as few bytes as po
     CHECK(encode(300) == bytes({0xac, 0x02}));
     CHECK(encode(16383) == bytes({0xff, 0x7f}));
     CHECK(encode(16384) == bytes({0x80, 0x80, 0x01}));
-    CHECK(encode(std::numeric_limits<std::uint64_t>::max())
-          == bytes({0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}));
+    CHECK(
+        encode(std::numeric_limits<std::uint64_t>::max())
+        == bytes({0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}));
 }
 
 TEST_CASE("strings and byte blocks are prefixed with their length")

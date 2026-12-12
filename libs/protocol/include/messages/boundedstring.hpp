@@ -19,7 +19,8 @@ public:
     BoundedString() = default;
 
     /// @throws std::invalid_argument if @p value is over MAX_LENGTH bytes.
-    explicit BoundedString(std::string value) : _value{std::move(value)}
+    explicit BoundedString(std::string value)
+        : _value{std::move(value)}
     {
         if (_value.size() > MAX_LENGTH) {
             throw std::invalid_argument{

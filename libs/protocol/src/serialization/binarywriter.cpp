@@ -7,8 +7,9 @@
 namespace simul::protocol
 {
 
-static_assert(std::numeric_limits<float>::is_iec559 && sizeof(float) == sizeof(std::uint32_t),
-              "the wire format needs 32-bit IEEE 754 floats");
+static_assert(
+    std::numeric_limits<float>::is_iec559 && sizeof(float) == sizeof(std::uint32_t),
+    "the wire format needs 32-bit IEEE 754 floats");
 
 template <typename T>
 void BinaryWriter::writeLittleEndian(T value)

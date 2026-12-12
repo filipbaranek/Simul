@@ -81,9 +81,9 @@ public:
 
 private:
     std::map<Module, Level> _moduleLevels{};
-    Level                   _defaultLevel{ Level::Info };
-    bool                    _toStdout{ true };
-    bool                    _async{ true };
+    Level                   _defaultLevel{Level::Info};
+    bool                    _toStdout{true};
+    bool                    _async{true};
 };
 
 } // namespace simul::common

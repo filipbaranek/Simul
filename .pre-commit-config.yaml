@@ -1,0 +1,7 @@
+# One-time setup per clone: `pre-commit install`. CI runs the same hooks (ci.yml, job format).
+repos:
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: ce4bd7270237e95464b37d808b942f02785192c4 # frozen: v23.1.5
+    hooks:
+      - id: clang-format
+        types_or: [c++]

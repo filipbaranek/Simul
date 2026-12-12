@@ -58,7 +58,7 @@ TEST_CASE("codes with characters outside the alphabet are rejected")
     CHECK_FALSE(LobbyCode::parse("K7MX2q"));
     CHECK_FALSE(LobbyCode::parse("K7M-2Q"));
     CHECK_FALSE(LobbyCode::parse("K7M 2Q"));
-    CHECK_FALSE(LobbyCode::parse(std::string_view{"K7M\0" "2Q", 6}));
+    CHECK_FALSE(LobbyCode::parse(std::string{"K7M"} + '\0' + "2Q"));
 }
 
 TEST_CASE("a default code is valid")

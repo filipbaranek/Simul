@@ -11,13 +11,13 @@ namespace simul::protocol
 enum class MessageType : std::uint16_t
 {
     // Connection
-    Ping          = 0x0001,
-    Pong          = 0x0002,
-    Disconnect    = 0x0003,
+    Ping = 0x0001,
+    Pong = 0x0002,
+    Disconnect = 0x0003,
     RequestFailed = 0x0004,
 
     // Handshake and authentication
-    Hello   = 0x0100,
+    Hello = 0x0100,
     Welcome = 0x0101,
 };
 

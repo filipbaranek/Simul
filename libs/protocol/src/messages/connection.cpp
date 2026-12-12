@@ -42,7 +42,8 @@ Pong Pong::decode(BinaryReader& reader)
     return Pong{reader.readU32(), reader.readU64()};
 }
 
-Disconnect::Disconnect(DisconnectReason reason) : _reason{reason}
+Disconnect::Disconnect(DisconnectReason reason)
+    : _reason{reason}
 {
 }
 

@@ -1,0 +1,73 @@
+# Needs clang-format 23 (pinned in .pre-commit-config.yaml).
+Language: Cpp
+BasedOnStyle: LLVM
+ColumnLimit: 100
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterClass: true
+  AfterControlStatement: Never
+  AfterEnum: true
+  AfterExternBlock: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: false
+  BeforeElse: false
+  BeforeLambdaBody: false
+  BeforeWhile: false
+  SplitEmptyFunction: true
+  SplitEmptyNamespace: true
+  SplitEmptyRecord: true
+NamespaceIndentation: None
+FixNamespaceComments: true
+KeepEmptyLines:
+  AtStartOfBlock: true
+
+# A wrapped line breaks after the opening bracket and is indented one level; nothing is aligned
+# to a bracket. Arguments and parameters that don't fit on one line go one per line.
+AlignAfterOpenBracket: true
+BreakAfterOpenBracketBracedList: true
+BreakAfterOpenBracketFunction: true
+BreakAfterOpenBracketIf: true
+BreakAfterOpenBracketLoop: true
+BreakAfterOpenBracketSwitch: true
+BinPackArguments: false
+BinPackParameters: OnePerLine
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
+ConstructorInitializerIndentWidth: 4
+BreakBeforeBinaryOperators: NonAssignment
+AlignOperands: DontAlign
+# FunctionCall formats braced lists like call arguments (block indent, no inner spaces).
+Cpp11BracedListStyle: FunctionCall
+
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: true
+  AlignFunctionDeclarations: false
+  AlignFunctionPointers: false
+AlignTrailingComments: true
+PointerAlignment: Left
+
+AllowShortBlocksOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: All
+AllowShortLoopsOnASingleLine: false
+BreakTemplateDeclarations: Yes
+BreakBeforeConceptDeclarations: Always
+RequiresExpressionIndentation: OuterScope
+
+IncludeBlocks: Preserve
+SortIncludes:
+  Enabled: true

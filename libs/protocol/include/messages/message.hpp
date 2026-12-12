@@ -16,8 +16,7 @@ namespace simul::protocol
 /// @brief A message class: its MessageType, and how its fields are written and read back.
 template <typename T>
 concept MessageBody =
-    std::regular<T>
-    && requires(const T& message, BinaryWriter& writer, BinaryReader& reader) {
+    std::regular<T> && requires(const T& message, BinaryWriter& writer, BinaryReader& reader) {
         { T::TYPE } -> std::convertible_to<MessageType>;
         { message.encode(writer) } -> std::same_as<void>;
         { T::decode(reader) } -> std::same_as<T>;

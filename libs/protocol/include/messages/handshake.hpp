@@ -28,8 +28,8 @@ public:
     /// @throws std::invalid_argument if @p clientName is over MAX_CLIENT_NAME_LENGTH bytes.
     Hello(std::uint16_t protocolVersion, std::string clientName);
 
-    std::uint16_t protocolVersion() const { return _protocolVersion; }
-    const std::string& clientName() const { return _clientName.value(); }
+    std::uint16_t protocolVersion() const;
+    const std::string& clientName() const;
 
     void encode(BinaryWriter& writer) const;
 
@@ -64,10 +64,10 @@ public:
         std::uint32_t heartbeatIntervalMs,
         std::string   serverVersion);
 
-    std::uint16_t protocolVersion() const { return _protocolVersion; }
-    std::uint32_t maxFrameSize() const { return _maxFrameSize; }
-    std::uint32_t heartbeatIntervalMs() const { return _heartbeatIntervalMs; }
-    const std::string& serverVersion() const { return _serverVersion.value(); }
+    std::uint16_t protocolVersion() const;
+    std::uint32_t maxFrameSize() const;
+    std::uint32_t heartbeatIntervalMs() const;
+    const std::string& serverVersion() const;
 
     void encode(BinaryWriter& writer) const;
 

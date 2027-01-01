@@ -26,3 +26,10 @@ std::string LobbyCode::toString() const
 }
 
 } // namespace simul::protocol
+
+std::size_t std::hash<simul::protocol::LobbyCode>::operator()(
+    const simul::protocol::LobbyCode& code) const noexcept
+{
+    const std::string_view text{code._value.data(), code._value.size()};
+    return std::hash<std::string_view>{}(text);
+}

@@ -43,9 +43,5 @@ private:
 template <>
 struct std::hash<simul::protocol::LobbyCode>
 {
-    std::size_t operator()(const simul::protocol::LobbyCode& code) const noexcept
-    {
-        const std::string_view text{code._value.data(), code._value.size()};
-        return std::hash<std::string_view>{}(text);
-    }
+    std::size_t operator()(const simul::protocol::LobbyCode& code) const noexcept;
 };

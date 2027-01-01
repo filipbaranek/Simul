@@ -5,12 +5,6 @@ authoritative server hosts lobbies, orders operations, and manages object locks 
 clients apply the changes to their own data model. The server is application-agnostic: it never
 interprets the edited data, only opaque payloads.
 
-## Status
-
-Work in progress. Simul is being developed as part of the diploma thesis *Podpora pre kolaboratívnu
-simultánnu editáciu 3D modelov v reálnom čase* (Support for collaborative simultaneous real-time
-editing of 3D models). Its first integration target is the 3D modelling application
-[SurfaceEditor](https://github.com/iomko/SurfaceEditor).
 
 ## How Simul works with SurfaceEditor
 
@@ -115,18 +109,6 @@ tests/      unit tests (simul-tests)
 cmake/      CMake helper modules (dependencies, compiler warnings)
 deploy/     deployment configuration (Docker Compose)
 ```
-
-C++ code lives only in these places:
-
-| Code | Location | Included as |
-|---|---|---|
-| Library header | `libs/<lib>/include/<feature>/<name>.hpp` | `<simul/<lib>/<feature>/<name>.hpp>` |
-| Library source | `libs/<lib>/src/<feature>/<name>.cpp` | |
-| Executable | `apps/<app>/src/<name>.cpp` | |
-| Unit test | `tests/<lib>/<feature>/<name>test.cpp` | |
-
-The `simul/<lib>/` prefix exists only in the build tree (see `cmake/include-prefix.cmake`), so Simul's
-headers cannot clash with a host project's headers of the same name.
 
 ### Logging modules
 

@@ -66,7 +66,7 @@ struct ModulePath
     Module           module{};
 };
 
-/// @brief Where code may live and which module it logs to; see "Repository layout" in README.md.
+/// @brief Where code may live and which module it logs to; see "Logging modules" in README.md.
 /// @note A path matches as whole folder names anywhere in the file's path, so it also covers
 ///       headers seen through the build tree (build/<preset>/libs/net/prefixed-include/...) and
 ///       Simul built as a subdirectory of another project.
@@ -129,7 +129,7 @@ consteval Module moduleFromPath(std::string_view file)
 class Voidify
 {
 public:
-    void operator&(std::ostream&) const {}
+    void operator&(std::ostream&) const;
 };
 
 } // namespace detail

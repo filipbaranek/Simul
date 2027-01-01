@@ -2,6 +2,10 @@ add_executable(simul-tests
     smoketest.cpp
     common/logging/logconfigtest.cpp
     common/logging/logtest.cpp
+    protocol/framing/framedecodertest.cpp
+    protocol/framing/frameencodertest.cpp
+    protocol/framing/frameheadertest.cpp
+    protocol/framing/frametest.cpp
     protocol/identifiers/lobbycodetest.cpp
     protocol/identifiers/typestest.cpp
     protocol/messages/boundedstringtest.cpp
@@ -13,6 +17,8 @@ add_executable(simul-tests
 
 # Linking the libraries proves that a test binary can use them.
 target_link_libraries(simul-tests PRIVATE Catch2::Catch2WithMain simul::common simul::protocol)
+# Test helpers are included by their path below tests/, e.g. "protocol/messages/samples.hpp".
+target_include_directories(simul-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 simul_set_warnings(simul-tests)
 
 # Registers every TEST_CASE as its own CTest test; PRE_TEST runs the discovery when ctest starts

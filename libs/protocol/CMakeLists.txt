@@ -1,5 +1,9 @@
 # Pure library: messages, serialisation and framing, no sockets.
 add_library(simul-protocol STATIC
+    src/framing/frame.cpp
+    src/framing/framedecoder.cpp
+    src/framing/frameencoder.cpp
+    src/framing/frameheader.cpp
     src/identifiers/lobbycode.cpp
     src/messages/connection.cpp
     src/messages/handshake.cpp

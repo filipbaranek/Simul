@@ -146,4 +146,13 @@ std::ostream& LogLine::stream()
     return _stream;
 }
 
+namespace detail
+{
+
+void Voidify::operator&(std::ostream&) const
+{
+}
+
+} // namespace detail
+
 } // namespace simul::common

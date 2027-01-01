@@ -14,6 +14,16 @@ Ping::Ping(std::uint32_t nonce, std::uint64_t sentAtUs)
 {
 }
 
+std::uint32_t Ping::nonce() const
+{
+    return _nonce;
+}
+
+std::uint64_t Ping::sentAtUs() const
+{
+    return _sentAtUs;
+}
+
 void Ping::encode(BinaryWriter& writer) const
 {
     writer.writeU32(_nonce);
@@ -29,6 +39,16 @@ Pong::Pong(std::uint32_t nonce, std::uint64_t echoSentAtUs)
     : _nonce{nonce}
     , _echoSentAtUs{echoSentAtUs}
 {
+}
+
+std::uint32_t Pong::nonce() const
+{
+    return _nonce;
+}
+
+std::uint64_t Pong::echoSentAtUs() const
+{
+    return _echoSentAtUs;
 }
 
 void Pong::encode(BinaryWriter& writer) const
@@ -47,6 +67,11 @@ Disconnect::Disconnect(DisconnectReason reason)
 {
 }
 
+DisconnectReason Disconnect::reason() const
+{
+    return _reason;
+}
+
 void Disconnect::encode(BinaryWriter& writer) const
 {
     writer.writeEnum(_reason);
@@ -62,6 +87,21 @@ RequestFailed::RequestFailed(RequestId requestId, ErrorCode code, std::string me
     , _code{code}
     , _message{std::move(message)}
 {
+}
+
+RequestId RequestFailed::requestId() const
+{
+    return _requestId;
+}
+
+ErrorCode RequestFailed::code() const
+{
+    return _code;
+}
+
+const std::string& RequestFailed::message() const
+{
+    return _message.value();
 }
 
 void RequestFailed::encode(BinaryWriter& writer) const

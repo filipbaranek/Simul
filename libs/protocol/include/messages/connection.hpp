@@ -26,8 +26,8 @@ public:
     /// @param sentAtUs Sender's clock in microseconds; only the sender interprets it.
     Ping(std::uint32_t nonce, std::uint64_t sentAtUs);
 
-    std::uint32_t nonce() const { return _nonce; }
-    std::uint64_t sentAtUs() const { return _sentAtUs; }
+    std::uint32_t nonce() const;
+    std::uint64_t sentAtUs() const;
 
     void encode(BinaryWriter& writer) const;
 
@@ -50,8 +50,8 @@ public:
     Pong() = default;
     Pong(std::uint32_t nonce, std::uint64_t echoSentAtUs);
 
-    std::uint32_t nonce() const { return _nonce; }
-    std::uint64_t echoSentAtUs() const { return _echoSentAtUs; }
+    std::uint32_t nonce() const;
+    std::uint64_t echoSentAtUs() const;
 
     void encode(BinaryWriter& writer) const;
 
@@ -76,7 +76,7 @@ public:
     Disconnect() = default;
     explicit Disconnect(DisconnectReason reason);
 
-    DisconnectReason reason() const { return _reason; }
+    DisconnectReason reason() const;
 
     void encode(BinaryWriter& writer) const;
 
@@ -102,9 +102,9 @@ public:
     /// @throws std::invalid_argument if @p message is over MAX_MESSAGE_LENGTH bytes.
     RequestFailed(RequestId requestId, ErrorCode code, std::string message);
 
-    RequestId requestId() const { return _requestId; }
-    ErrorCode code() const { return _code; }
-    const std::string& message() const { return _message.value(); }
+    RequestId requestId() const;
+    ErrorCode code() const;
+    const std::string& message() const;
 
     void encode(BinaryWriter& writer) const;
 

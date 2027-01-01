@@ -129,7 +129,7 @@ consteval Module moduleFromPath(std::string_view file)
 class Voidify
 {
 public:
-    void operator&(std::ostream&) const {}
+    void operator&(std::ostream&) const;
 };
 
 } // namespace detail
